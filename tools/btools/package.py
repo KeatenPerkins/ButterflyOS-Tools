@@ -50,8 +50,17 @@ def build(app, version, platform, stage, destination):
         icon = {'blink': 'butterfly-link.png', 'bdex': 'bdex.png', 'bslap': 'bslap.png'}[app]
         shutil.copy2(SOURCE / 'sources/images' / icon, assets / 'icon.png')
         copy('/usr/bin/butterflyos-save-trade', 'bin/butterflyos-save-trade')
+        converter = '/storage/.config/butterflyos/blink/gen4/gen3-to-gen4'
+        if app == 'blink' and platform == 'rgds-plus' and (stage / converter.lstrip('/')).is_file():
+            copy(converter, 'runtime/gen3-to-gen4')
         if app == 'bslap':
             backend = json.loads((stage / 'usr/share/bslap/backend.json').read_text())
+            if platform == 'miyoo-flip':
+                backend.setdefault('gb_frontend', '/usr/bin/retroarch')
+                backend.setdefault('gb_core', '/usr/lib/libretro/gambatte_bslap_libretro.so')
+                for key in ('gb_frontend', 'gb_core'):
+                    if backend[key] not in backend['files']:
+                        raise ValueError('Missing native backend hash: ' + backend[key])
             for original, expected in backend['files'].items():
                 source = stage / original.lstrip('/')
                 if hashlib.sha256(source.read_bytes()).hexdigest() != expected:
@@ -84,6 +93,17 @@ def build(app, version, platform, stage, destination):
         (binary / 'btools-paths.json').write_text(json.dumps(paths))
         shutil.copy2(Path(__file__).with_name('btools_paths.py'), binary / 'btools_paths.py')
         shutil.copytree(SOURCE / 'licenses', root / 'licenses')
+        if app == 'bslap' and '/usr/libexec/bslap/bananads' in paths:
+            if platform != 'rgds-plus':
+                raise ValueError('BananaDS is qualified only for the RG DS Plus preview')
+            for name in ('BananaDS-LICENSE', 'melonDS-LICENSE', 'BananaDS-source.txt'):
+                shutil.copy2(stage / 'usr/share/bslap' / name, root / 'licenses' / name)
+        if app == 'bslap' and '/usr/libexec/bslap/dsperate' in paths:
+            if platform != 'rgds-plus':
+                raise ValueError('The DSperate preview is qualified only for RG DS Plus')
+            for name in ('DSperate-LICENSE', 'DSperate-source.txt'):
+                source = stage / 'usr/share/bslap' / name
+                shutil.copy2(source, root / 'licenses' / name)
         files = {}
         for path in sorted(root.rglob('*')):
             if path.is_file():
