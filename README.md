@@ -19,15 +19,17 @@ caches. Updating a tool does not require downloading another OS image.
 
 ## Supported downloads
 
-The initial feed contains qualified **RG DS Plus** packages. The Flip installer
-integration and its catalog variants will be added separately; do not copy an
-RG DS package onto another handheld. Existing Flip versions have participated
-in cross-device Blink and Bslap testing, but that does not make these archives
-compatible with an unmodified Flip installer.
+The catalog offers platform-specific packages for **RG DS Plus** and **Miyoo Flip**.
+The installer selects the matching package automatically. PokéDaisy is offered
+for RG DS Plus.
 
-This is an application repository, not an OS image. The Miyoo Flip OS is at
-[ButterflyOS](https://github.com/KeatenPerkins/butterflyOS). The RG DS port is
-still under development.
+On RG DS Plus, Blink 0.1.8, Bdex 0.1.4, and Bslap 0.1.12 use the top display
+for the tool and the lower display for its artwork. Refresh Add Tools and
+select the update for each installed tool. The matching Flip releases retain
+the previous Flip code and assets.
+
+See [ButterflyOS for Miyoo Flip](https://github.com/KeatenPerkins/butterflyOS)
+for the Flip OS.
 
 ## Downloads and verification
 
