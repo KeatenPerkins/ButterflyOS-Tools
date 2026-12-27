@@ -1,17 +1,21 @@
 # ButterflyOS Tools
 
-Shared downloads and source for **Blink**, **Bdex**, and **Bslap**.
+Optional apps and emulator updates for ButterflyOS.
 
 - **Blink:** Copy or trade Pokemon between compatible saves and replay supported gifts and events.
 - **Bdex:** Build a collection from your saves, inspect Pokemon, and browse your collection through a read-only local website.
 - **Bslap:** In-game trading and battling between nearby compatible ButterflyOS handhelds.
+- **[PokéDaisy 1.7.205](https://github.com/KeatenPerkins/ButterflyOS-Tools/releases/tag/btools-pokedaisy-1.7.205)** adds a dual-screen Pokémon companion for supported Gen 1–5 games on RG DS+. Check the [Linux compatibility guide](https://pokedaisy.com/docs/linux/) for game and region coverage.
+
+## PokéDaisy on RG DS+
+
+Use your own games in the usual GB, GBC, GBA and NDS folders. Save in-game and back up your saves before editing or updating. Open **Tools → Edit EVs** inside PokéDaisy for Gen 3–5. Tap a Gen 1 or 2 TM or HM in the bag to check what it teaches and see move stats.
+
+**M + Start** returns from a game to the library. Press it again or press **B** at the main game list to exit. **X** opens game options. During play use **M + X** for the menu, **M + R1** for fast-forward, **M + R2** to save a state and **M + L1** to load it.
 
 ## Add a tool
 
-On a supported ButterflyOS image, open **Tools → Y Add Tools**. Select **Add Tools**,
-refresh the catalog, choose a tool and confirm **Add Tool**. It then appears in
-normal Tools. **L1** selects Installed; **R1** selects Add Tools. **Back** returns
-to Tools. Touch navigation is supported on the RG DS.
+Connect to Wi-Fi and open **Tools → Y Add Tools**. Refresh the list, select a tool and confirm **Add Tool** or **Update**. Installed apps appear in Tools. Emulator updates apply when launching games.
 
 Installed tools can be updated, rolled back or removed. Close the app and its
 web viewer first. Removal preserves saves, collections, settings and sprite
