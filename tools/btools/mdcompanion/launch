@@ -1,0 +1,27 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-only
+# Use the OS display handoff and the same singleton unit as Butterfly3DS.
+set -eu
+app=$(dirname "$(readlink -f "$0")")
+state=/storage/.config/butterflyos/mdcompanion
+mkdir -p "$state/own"
+cd "$state"
+exec 9>>/storage/.config/butterflyos/apps/locks/mdcompanion.lock
+flock -sn 9
+exec >MDCompanion.log 2>&1
+test -x "$app/mdcompanion"
+systemctl is-active --quiet essway
+systemctl is-active --quiet sway
+touch /run/butterfly3ds-display-handoff
+systemctl stop essway sway
+for attempt in {1..10}; do
+    if modprobe -r mali_kbase; then break; fi
+    sleep 0.3
+done
+test ! -d /sys/module/mali_kbase
+modprobe panfrost
+udevadm settle --timeout=5 || :
+compgen -G '/dev/dri/renderD*' >/dev/null
+export HOME="$state" XDG_CONFIG_HOME="$state/own" BANANA_TOP=DSI-2
+export LD_LIBRARY_PATH=/usr/lib/butterfly3ds/mesa GBM_BACKENDS_PATH=/usr/lib/butterfly3ds/mesa/gbm
+exec "$app/mdcompanion" "$state" /storage/roms/megadrive /storage/roms/genesis

@@ -1,0 +1,9 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-only
+set -eu
+base=/usr/lib/butterfly3ds
+test -x "$base/restore"
+test -f "$base/mesa/libEGL.so.1"
+exec systemd-run --quiet --collect --unit=butterfly3ds-session \
+  --property=KillMode=mixed --property=TimeoutStopSec=10 \
+  "--property=ExecStopPost=$base/restore" "$BTOOLS_ROOT/launch"

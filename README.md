@@ -2,6 +2,7 @@
 
 Optional apps and emulator updates for ButterflyOS.
 
+- **[MD Companion](tools/btools/mdcompanion)** (experimental, RG DS+) adds a second screen with game-specific maps, status panels and touch controls for supported Mega Drive / Genesis games.
 - **[Butterfly3DS 0.3.4](https://github.com/KeatenPerkins/ButterflyOS-Tools/releases/tag/btools-peel-0.3.4)** updates [Peel](https://github.com/ievy3/Peel/releases/tag/v0.3.4) on RG DS+. [ButterflyOS integration](https://github.com/KeatenPerkins/butterflyOS-RGDS/tree/c5a58eb951089cafd94c3ea1c6715d95b65d8535/tools/peel)
 - **Blink:** Copy or trade Pokemon between compatible saves and replay supported gifts and events.
 - **Bdex:** Build a collection from your saves, inspect Pokemon, and browse your collection through a read-only local website.
